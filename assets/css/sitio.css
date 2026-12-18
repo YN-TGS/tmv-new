@@ -379,7 +379,7 @@ p{margin:0;text-wrap:pretty}
 .pie{background:var(--asfalto);color:var(--asfalto-texto);padding-block:64px 40px;font-size:1rem}
 .pie a{color:var(--blanco)}
 .pie__grilla{display:grid;grid-template-columns:minmax(0,4fr) repeat(2,minmax(0,3fr));gap:40px}
-.pie__marca img{width:200px;background:var(--blanco);padding:12px 14px;border-radius:10px}
+.pie__marca img{width:220px}
 .pie__marca p{margin-top:16px;max-width:22rem}
 .pie h2{font-size:1rem;letter-spacing:0;color:var(--blanco);font-weight:800;margin-bottom:12px}
 .pie ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
