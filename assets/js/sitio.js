@@ -69,7 +69,7 @@
 
   /* ---------- Flota: selector de capacidad + plano de pallets + sugerencia ---------- */
   const EQUIPOS = {
-    2000:  { kg: 2000,  m3: 14, pallets: 3,  nombre: 'Furgón', uso: 'Carrocería cerrada', foto: 'furgones-boxer-hyundai', alt: 'Furgones Peugeot Boxer y Hyundai de la flota', pie: 'Furgones Peugeot Boxer y Hyundai.', cab: 0.9 },
+    2000:  { kg: 2000,  m3: 14, pallets: 3,  filas: 1, nombre: 'Furgón', uso: 'Carrocería cerrada', foto: 'furgones-boxer-hyundai', alt: 'Furgones Peugeot Boxer y Hyundai de la flota', pie: 'Furgones Peugeot Boxer y Hyundai.', cab: 0.9 },
     5000:  { kg: 5000,  m3: 30, pallets: 8,  nombre: 'Camión ¾ con furgón', uso: 'Furgón cerrado', foto: 'npr-ttzj29-furgon', alt: 'Camión Chevrolet NPR con furgón cerrado', pie: 'Chevrolet NPR 816 con furgón cerrado.', cab: 1.1 },
     10000: { kg: 10000, m3: 45, pallets: 14, nombre: 'Camión con furgón', uso: 'Furgón cerrado', foto: 'hyundai-hd120-10000', pos: '30% 50%', alt: 'Camión Hyundai HD120 con caja cerrada', pie: 'Hyundai HD120 con caja cerrada.', cab: 1.3 },
     25000: { kg: 25000, m3: 95, pallets: 30, nombre: 'Tracto con semirremolque', uso: 'Semirremolque cerrado', foto: 'actros-kjjc33-semirremolque', alt: 'Tracto Mercedes-Benz Actros con semirremolque cerrado', pie: 'Mercedes-Benz Actros con semirremolque cerrado.', cab: 1.6 }
@@ -87,9 +87,16 @@
 
   const dibujarPlano = eq => {
     if (!caja || !vehiculo || !pista) return;
-    const columnas = Math.ceil(eq.pallets / 2);
+    const filas = eq.filas || 2;
+    const columnas = Math.ceil(eq.pallets / filas);
     const unidad = pista.clientWidth / (MAX_COLUMNAS + 1.6);
-    pista.style.setProperty('--u-px', Math.round(unidad * 0.92) + 'px');
+    const uPx = Math.round(unidad * 0.92);
+    pista.style.setProperty('--u-px', uPx + 'px');
+    caja.style.gridTemplateRows = `repeat(${filas}, 1fr)`;
+    const alto = uPx * filas + (filas - 1) * 4 + 12;
+    const altoPista = uPx * 2 + 18;
+    vehiculo.style.top = Math.round((altoPista - alto) / 2) + 'px';
+    vehiculo.style.bottom = Math.round((altoPista - alto) / 2) + 'px';
     vehiculo.style.setProperty('--cab', Math.round(unidad * eq.cab) + 'px');
     vehiculo.style.width = Math.round(unidad * (columnas + eq.cab) + 16) + 'px';
     caja.style.gridTemplateColumns = `repeat(${columnas}, 1fr)`;
