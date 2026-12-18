@@ -69,13 +69,14 @@
 
   /* ---------- Flota: selector de capacidad + plano de pallets + sugerencia ---------- */
   const EQUIPOS = {
-    2000:  { kg: 2000,  m3: 14, pallets: 3,  filas: 1, nombre: 'Furgón', uso: 'Carrocería cerrada', foto: 'furgones-boxer-hyundai', alt: 'Furgones Peugeot Boxer y Hyundai de la flota', pie: 'Furgones Peugeot Boxer y Hyundai.', cab: 0.9 },
-    5000:  { kg: 5000,  m3: 30, pallets: 8,  nombre: 'Camión ¾ con furgón', uso: 'Furgón cerrado', foto: 'npr-ttzj29-furgon', alt: 'Camión Chevrolet NPR con furgón cerrado', pie: 'Chevrolet NPR 816 con furgón cerrado.', cab: 1.1 },
-    10000: { kg: 10000, m3: 45, pallets: 14, nombre: 'Camión con furgón', uso: 'Furgón cerrado', foto: 'hyundai-hd120-10000', pos: '30% 50%', alt: 'Camión Hyundai HD120 con caja cerrada', pie: 'Hyundai HD120 con caja cerrada.', cab: 1.3 },
-    25000: { kg: 25000, m3: 95, pallets: 30, nombre: 'Tracto con semirremolque', uso: 'Semirremolque cerrado', foto: 'actros-kjjc33-semirremolque', alt: 'Tracto Mercedes-Benz Actros con semirremolque cerrado', pie: 'Mercedes-Benz Actros con semirremolque cerrado.', cab: 1.6 }
+    2000:  { kg: 2000,  m3: 14, pallets: 3,  nombre: 'Furgón', uso: 'Carrocería cerrada', foto: 'furgones-boxer-hyundai', alt: 'Furgones Peugeot Boxer y Hyundai de la flota', pie: 'Furgones Peugeot Boxer y Hyundai.', plano: { L: 4.07, W: 1.87, cab: 1.6, fila: 1, pl: 1.2, pa: 1.0, arcos: { desde: 2.55, largo: 0.9, libre: 1.42 } } },
+    5000:  { kg: 5000,  m3: 30, pallets: 8,  nombre: 'Camión ¾ con furgón', uso: 'Furgón cerrado', foto: 'npr-ttzj29-furgon', alt: 'Camión Chevrolet NPR con furgón cerrado', pie: 'Chevrolet NPR 816 con furgón cerrado.', plano: { L: 5.5, W: 2.2, cab: 1.8, fila: 2, pl: 1.2, pa: 1.0 } },
+    10000: { kg: 10000, m3: 45, pallets: 14, nombre: 'Camión con furgón', uso: 'Furgón cerrado', foto: 'hyundai-hd120-10000', pos: '30% 50%', alt: 'Camión Hyundai HD120 con caja cerrada', pie: 'Hyundai HD120 con caja cerrada.', plano: { L: 7.3, W: 2.45, cab: 2.0, fila: 2, pl: 1.0, pa: 1.2 } },
+    25000: { kg: 25000, m3: 95, pallets: 30, nombre: 'Tracto con semirremolque', uso: 'Semirremolque cerrado', foto: 'actros-kjjc33-semirremolque', alt: 'Tracto Mercedes-Benz Actros con semirremolque cerrado', pie: 'Mercedes-Benz Actros con semirremolque cerrado.', plano: { L: 15.9, W: 2.48, cab: 2.3, fila: 2, pl: 1.0, pa: 1.2 } }
   };
   const ORDEN = [2000, 5000, 10000, 25000];
-  const MAX_COLUMNAS = 15;
+  const LARGO_MAX = 2.3 + 0.15 + 15.9 + 0.2;
+  const ANCHO_MAX = 2.6;
   const fmt = n => n.toLocaleString('es-CL');
   let actual = 25000;
 
@@ -87,25 +88,39 @@
 
   const dibujarPlano = eq => {
     if (!caja || !vehiculo || !pista) return;
-    const filas = eq.filas || 2;
-    const columnas = Math.ceil(eq.pallets / filas);
-    const unidad = pista.clientWidth / (MAX_COLUMNAS + 1.6);
-    const uPx = Math.round(unidad * 0.92);
-    pista.style.setProperty('--u-px', uPx + 'px');
-    caja.style.gridTemplateRows = `repeat(${filas}, 1fr)`;
-    const alto = uPx * filas + (filas - 1) * 4 + 12;
-    const altoPista = uPx * 2 + 18;
-    vehiculo.style.top = Math.round((altoPista - alto) / 2) + 'px';
-    vehiculo.style.bottom = Math.round((altoPista - alto) / 2) + 'px';
-    vehiculo.style.setProperty('--cab', Math.round(unidad * eq.cab) + 'px');
-    vehiculo.style.width = Math.round(unidad * (columnas + eq.cab) + 16) + 'px';
-    caja.style.gridTemplateColumns = `repeat(${columnas}, 1fr)`;
+    const p = eq.plano;
+    const m = pista.clientWidth / LARGO_MAX;
+    const px = v => Math.round(v * m);
+    pista.style.height = px(ANCHO_MAX) + 'px';
+    vehiculo.style.setProperty('--cab', px(p.cab) + 'px');
+    vehiculo.style.setProperty('--cab-alto', px(p.W + 0.14) + 'px');
+    vehiculo.style.width = px(p.cab + 0.15 + p.L) + 'px';
+    caja.style.width = px(p.L) + 'px';
+    caja.style.height = px(p.W) + 'px';
     caja.innerHTML = '';
+    if (p.arcos) {
+      const lado = (p.W - p.arcos.libre) / 2;
+      ['arriba', 'abajo'].forEach(pos => {
+        const a = document.createElement('span');
+        a.className = 'plano__arco plano__arco--' + pos;
+        a.style.left = px(p.arcos.desde) + 'px';
+        a.style.width = px(p.arcos.largo) + 'px';
+        a.style.height = px(lado) + 'px';
+        caja.appendChild(a);
+      });
+    }
+    const margen = (p.W - p.fila * p.pa) / 2;
     for (let i = 0; i < eq.pallets; i++) {
-      const p = document.createElement('span');
-      p.className = 'pallet';
-      p.style.setProperty('--i', i);
-      caja.appendChild(p);
+      const fila = Math.floor(i / p.fila);
+      const lado = i % p.fila;
+      const s = document.createElement('span');
+      s.className = 'pallet';
+      s.style.setProperty('--i', i);
+      s.style.left = px(fila * p.pl) + 1 + 'px';
+      s.style.top = px(margen + lado * p.pa) + 1 + 'px';
+      s.style.width = px(p.pl) - 2 + 'px';
+      s.style.height = px(p.pa) - 2 + 'px';
+      caja.appendChild(s);
     }
   };
 
