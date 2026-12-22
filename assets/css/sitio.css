@@ -276,9 +276,13 @@ p{margin:0;text-wrap:pretty}
 .sistemas p{margin-top:6px;font-size:1rem}
 .seguros{margin-top:clamp(64px,8vw,104px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
 .seguros__monto{padding:clamp(26px,3vw,40px)}
-.seguros__monto small{display:block;font-weight:700;color:var(--senal-claro);font-size:.95rem}
-.seguros__monto strong{display:block;margin-top:6px;font-family:var(--f-dato);font-weight:700;font-size:clamp(3rem,6.4vw,5.2rem);line-height:.95;letter-spacing:-.04em;color:var(--blanco)}
-.seguros__monto p{margin-top:12px;color:var(--senal-claro)}
+.seguros__monto>small{display:block;font-weight:700;color:var(--senal-claro);font-size:.95rem}
+.montos{list-style:none;margin:10px 0 0;padding:0}
+.montos li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.montos span{font-weight:700;color:var(--blanco);line-height:1.25}
+.montos small{display:block;font-weight:400;font-size:.88rem;color:var(--senal-claro)}
+.montos strong{font-family:var(--f-dato);font-weight:700;font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1;letter-spacing:-.04em;white-space:nowrap;color:var(--blanco)}
+.seguros__monto p{margin-top:18px;color:var(--senal-claro)}
 .coberturas{list-style:none;margin:0;padding:0}
 .coberturas li{padding:22px 0;border-bottom:1px solid #3A4744}
 .coberturas li:first-child{padding-top:0}
