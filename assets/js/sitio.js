@@ -44,7 +44,7 @@
     aparecen.forEach(el => el.classList.add('visible'));
   }
 
-  /* ---------- La Ruta 5: el camión baja de Arica a Puerto Montt con el scroll ---------- */
+  /* ---------- La Ruta 5: el camión baja de Arica a Castro con el scroll ---------- */
   const ruta = $('.ruta');
   const camion = $('.ruta__camion');
   const hitos = $$('.hito', ruta || document);
