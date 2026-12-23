@@ -170,9 +170,9 @@ p{margin:0;text-wrap:pretty}
 .hito::before{content:"";position:absolute;left:84px;top:50%;width:40px;height:2px;background:rgba(255,255,255,.35)}
 
 @media (max-width:900px){
-  .cobertura__grilla{grid-template-columns:1fr}
+  .cobertura__grilla{grid-template-columns:minmax(0,1fr)}
   .cobertura__texto{position:static}
-  .hito{grid-template-columns:96px 1fr;min-height:84px}
+  .hito{grid-template-columns:96px minmax(0,1fr);min-height:84px}
   .ruta::before{left:26px;width:26px}
   .ruta::after{left:38px}
   .ruta__camion{left:21px;width:36px}
@@ -295,7 +295,7 @@ p{margin:0;text-wrap:pretty}
   .sistemas{grid-template-columns:1fr 1fr}
   .sistemas li:nth-child(3){padding-left:0;border-left:0}
   .sistemas li:nth-child(n+3){margin-top:28px;border-top:1px solid #3A4744}
-  .seguros{grid-template-columns:1fr}
+  .seguros{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
   .sistemas{grid-template-columns:1fr}
@@ -334,11 +334,14 @@ p{margin:0;text-wrap:pretty}
 .tablero__cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid rgba(255,255,255,.9)}
 .tablero__cabeza h3{font-size:clamp(1.35rem,2.2vw,1.8rem)}
 .tablero__cabeza p{color:var(--senal-claro);font-size:1rem}
-.tablero ul{list-style:none;margin:0;padding:0;columns:3;column-gap:clamp(24px,4vw,56px)}
-.tablero li{break-inside:avoid;padding:14px 0 12px;border-bottom:1px solid rgba(255,255,255,.22);font-family:var(--f-display);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.2;color:var(--blanco);display:flex;gap:12px;align-items:baseline}
-.tablero li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--turquesa);transform:translateY(-2px)}
-@media (max-width:900px){.tablero ul{columns:2}}
-@media (max-width:520px){.tablero ul{columns:1}}
+/* 18 casillas: 6, 3 o 2 columnas, siempre filas completas. --ancho sale de _herramientas/logos_clientes.py */
+.logos{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--columnas,6),minmax(0,1fr));gap:clamp(10px,1.1vw,14px)}
+.logos li{aspect-ratio:3/2;display:grid;place-items:center;background:#fff;border-radius:10px;overflow:hidden}
+.logos img{width:var(--ancho,70%);height:auto;display:block}
+.sin-logo span{display:grid;place-items:center;width:84%;height:68%;padding:4px;border:1.5px dashed #A9BDB5;border-radius:6px;font-family:var(--f-display);font-weight:700;font-size:clamp(.8rem,1.05vw,.95rem);line-height:1.2;text-align:center;text-wrap:balance;color:var(--senal)}
+@media (max-width:1000px){.logos{--columnas:3}.sin-logo span{font-size:clamp(.85rem,2vw,1.05rem)}}
+@media (max-width:560px){.logos{--columnas:2}.sin-logo span{font-size:.9rem}}
+@media (max-width:360px){.sin-logo span{width:90%;height:80%;padding:2px;font-size:.75rem;line-height:1.15}}
 
 /* ---------- Cotizar ---------- */
 .cotizar{background:var(--senal);color:var(--senal-claro)}
@@ -381,7 +384,7 @@ p{margin:0;text-wrap:pretty}
 .contacto__datos small{display:block;color:var(--gris);font-size:.92rem}
 .mapa{border-radius:20px;overflow:hidden;min-height:420px;background:#CAD1D0;box-shadow:0 1px 0 var(--linea)}
 .mapa iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
-@media (max-width:900px){.contacto__grilla{grid-template-columns:1fr}}
+@media (max-width:900px){.contacto__grilla{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Pie ---------- */
 .pie{background:var(--asfalto);color:var(--asfalto-texto);padding-block:64px 40px;font-size:1rem}
@@ -446,3 +449,16 @@ p{margin:0;text-wrap:pretty}
 .hito__placa b,.hito__placa small{transition:color .4s}
 .galeria figure{margin:0}
 .galeria-grupo h2{flex-wrap:wrap;row-gap:4px}.galeria-grupo h2 .dato{white-space:nowrap}
+
+/* ---------- Celulares muy angostos ---------- */
+@media (max-width:380px){
+  .hito{grid-template-columns:84px minmax(0,1fr)}
+  .hito::before{width:26px}
+  .hito__placa{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px}
+  .contacto__datos div span{min-width:0}
+  .contacto__datos a{font-size:.86em;overflow-wrap:anywhere}
+  .seguros__monto{padding:26px 20px}
+  .montos li{gap:8px}
+  .montos span{font-size:.95rem}
+  .montos strong{font-size:1.15rem}
+}
