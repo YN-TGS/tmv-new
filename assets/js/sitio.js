@@ -71,7 +71,7 @@
   const EQUIPOS = {
     2000:  { kg: 2000,  m3: 14, pallets: 3,  nombre: 'Furgón', uso: 'Carrocería cerrada', foto: 'furgones-boxer-hyundai', alt: 'Furgones Peugeot Boxer y Hyundai de la flota', pie: 'Furgones Peugeot Boxer y Hyundai.', plano: { L: 4.07, W: 1.87, cab: 1.6, fila: 1, pl: 1.2, pa: 1.0, arcos: { desde: 2.55, largo: 0.9, libre: 1.42 } } },
     5000:  { kg: 5000,  m3: 30, pallets: 8,  nombre: 'Camión ¾ con furgón', uso: 'Furgón cerrado', foto: 'npr-ttzj29-furgon', alt: 'Camión Chevrolet NPR con furgón cerrado', pie: 'Chevrolet NPR 816 con furgón cerrado.', plano: { L: 5.5, W: 2.2, cab: 1.8, fila: 2, pl: 1.2, pa: 1.0 } },
-    10000: { kg: 10000, m3: 45, pallets: 14, nombre: 'Camión con furgón', uso: 'Furgón cerrado', foto: 'hyundai-hd120-10000', pos: '30% 50%', alt: 'Camión Hyundai HD120 con caja cerrada', pie: 'Hyundai HD120 con caja cerrada.', plano: { L: 7.3, W: 2.45, cab: 2.0, fila: 2, pl: 1.0, pa: 1.2 } },
+    10000: { kg: 10000, m3: 45, pallets: 14, nombre: 'Camión con furgón', uso: 'Furgón cerrado', foto: 'actros-vrfs67-furgon', pos: '50% 58%', alt: 'Camión Mercedes-Benz Actros con furgón cerrado', pie: 'Mercedes-Benz Actros con furgón cerrado.', plano: { L: 7.3, W: 2.45, cab: 2.0, fila: 2, pl: 1.0, pa: 1.2 } },
     25000: { kg: 25000, m3: 95, pallets: 30, nombre: 'Tracto con semirremolque', uso: 'Semirremolque cerrado', foto: 'actros-kjjc33-semirremolque', alt: 'Tracto Mercedes-Benz Actros con semirremolque cerrado', pie: 'Mercedes-Benz Actros con semirremolque cerrado.', plano: { L: 15.9, W: 2.48, cab: 2.3, fila: 2, pl: 1.0, pa: 1.2 } }
   };
   const ORDEN = [2000, 5000, 10000, 25000];
